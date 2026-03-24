@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>COD Account Recovery Helper</title>
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Exo+2:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- BACKGROUND GRID -->
+  <div class="bg-grid"></div>
+  <div class="bg-scanline"></div>
+
+  <!-- NAV -->
+  <nav class="navbar">
+    <div class="nav-logo">
+      <span class="logo-icon">⚔</span>
+      <span class="logo-text">COD<span class="accent">RECOVER</span></span>
+    </div>
+    <div class="nav-links">
+      <a href="#home" class="nav-link active" onclick="showPage('home')">Home</a>
+      <a href="#guide" class="nav-link" onclick="showPage('guide')">Recovery</a>
+      <a href="#security" class="nav-link" onclick="showPage('security')">Security</a>
+    </div>
+    <div class="nav-badge">OFFICIAL GUIDE ONLY</div>
+  </nav>
+
+  <!-- ===== HOME PAGE ===== -->
+  <section id="page-home" class="page active">
+    <!-- HERO -->
+    <div class="hero">
+      <div class="hero-tag">CALL OF DUTY: MOBILE</div>
+      <h1 class="hero-title">Account Recovery<br /><span class="accent">Command Center</span></h1>
+      <p class="hero-sub">Official guidance to recover your lost, hacked, or forgotten COD Mobile account. Safe. Legal. Free.</p>
+
+      <!-- DISCLAIMER -->
+      <div class="disclaimer">
+        <span class="disc-icon">🛡</span>
+        <span>We do <strong>not</strong> access or store user account data. This tool only provides guidance.</span>
+      </div>
+
+      <!-- SEARCH CARD -->
+      <div class="search-card">
+        <div class="search-card-header">
+          <span class="card-tag">STEP 1</span>
+          <span class="card-title">Tell us about your account</span>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Username / Activision ID <span class="optional">(optional)</span></label>
+          <input id="username" type="text" class="form-input" placeholder="e.g. ShadowWarrior#1234567" />
+          <div id="username-error" class="field-error hidden">Please enter a valid username or leave it blank.</div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Platform you used to sign in <span class="required">*</span></label>
+          <div class="platform-grid">
+            <div class="platform-card" data-platform="activision" onclick="selectPlatform(this)">
+              <div class="platform-icon">🎮</div>
+              <div class="platform-name">Activision</div>
+            </div>
+            <div class="platform-card" data-platform="facebook" onclick="selectPlatform(this)">
+              <div class="platform-icon">📘</div>
+              <div class="platform-name">Facebook</div>
+            </div>
+            <div class="platform-card" data-platform="google" onclick="selectPlatform(this)">
+              <div class="platform-icon">🔵</div>
+              <div class="platform-name">Google</div>
+            </div>
+            <div class="platform-card" data-platform="apple" onclick="selectPlatform(this)">
+              <div class="platform-icon">🍎</div>
+              <div class="platform-name">Apple</div>
+            </div>
+          </div>
+          <div id="platform-error" class="field-error hidden">Please select a platform.</div>
+        </div>
+
+        <button class="btn-primary" onclick="generateGuide()">
+          <span class="btn-icon">⚡</span> Generate Recovery Guide
+        </button>
+      </div>
+
+      <!-- SMART SUGGESTIONS -->
+      <div class="suggestions-section">
+        <div class="section-label">💡 QUICK TIPS BEFORE YOU START</div>
+        <div class="suggestions-grid">
+          <div class="suggestion-card">
+            <div class="sug-icon">🔗</div>
+            <div class="sug-text">Did you link your account to multiple platforms? Try each one.</div>
+          </div>
+          <div class="suggestion-card">
+            <div class="sug-icon">🔑</div>
+            <div class="sug-text">Check saved passwords in your browser or device keychain.</div>
+          </div>
+          <div class="suggestion-card">
+            <div class="sug-icon">📧</div>
+            <div class="sug-text">Search your inbox for "Activision" or "Call of Duty" emails.</div>
+          </div>
+          <div class="suggestion-card">
+            <div class="sug-icon">🔄</div>
+            <div class="sug-text">Try logging in with a different linked platform.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== GUIDE PAGE ===== -->
+  <section id="page-guide" class="page">
+    <div class="guide-container">
+
+      <button class="btn-back" onclick="showPage('home')">← Back</button>
+
+      <!-- LOADING -->
+      <div id="loading-state" class="loading-box">
+        <div class="spinner"></div>
+        <div class="loading-text">Generating your personalized recovery guide<span class="dots"></span></div>
+      </div>
+
+      <!-- RESULTS -->
+      <div id="guide-content" class="hidden">
+        <div class="guide-header">
+          <div class="guide-tag">RECOVERY GUIDE</div>
+          <h2 id="guide-title" class="guide-title"></h2>
+          <p id="guide-subtitle" class="guide-sub"></p>
+        </div>
+
+        <!-- STEPS -->
+        <div id="steps-container" class="steps-container"></div>
+
+        <!-- OFFICIAL LINKS -->
+        <div class="official-links-section">
+          <div class="section-label">🔗 OFFICIAL LINKS</div>
+          <div id="official-links" class="links-grid"></div>
+        </div>
+
+        <!-- ALTERNATIVE PLATFORMS -->
+        <div class="alt-platform-section">
+          <div class="section-label">🔄 ALSO TRY</div>
+          <p class="alt-text">If the above doesn't work, your account might be linked to another platform. Try these:</p>
+          <div id="alt-platforms" class="alt-grid"></div>
+        </div>
+
+        <!-- STILL STUCK -->
+        <div class="stuck-card">
+          <div class="stuck-icon">🎖</div>
+          <div class="stuck-content">
+            <div class="stuck-title">Still can't access your account?</div>
+            <div class="stuck-desc">Submit an official support ticket to Activision. Provide your Activision ID, email, and any purchase receipts you have.</div>
+            <a href="https://support.activision.com" target="_blank" rel="noopener noreferrer" class="btn-secondary">Open Activision Support ↗</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== SECURITY PAGE ===== -->
+  <section id="page-security" class="page">
+    <div class="security-container">
+      <button class="btn-back" onclick="showPage('home')">← Back</button>
+
+      <div class="security-header">
+        <div class="guide-tag">SECURITY CENTER</div>
+        <h2 class="guide-title">Protect Your <span class="accent">Account</span></h2>
+        <p class="guide-sub">Stay safe from scammers and keep your gaming account secure.</p>
+      </div>
+
+      <div class="security-grid">
+
+        <div class="security-card red">
+          <div class="sec-card-icon">🚨</div>
+          <h3>Avoid Account Scams</h3>
+          <ul class="sec-list">
+            <li>Never share your password with anyone, including "support staff" in Discord or social media.</li>
+            <li>Activision will <strong>never</strong> ask for your password via chat or email.</li>
+            <li>Beware of fake "free COD Points" offers — they are phishing traps.</li>
+            <li>Don't click links from unknown Discord bots or private messages.</li>
+            <li>Only trust <strong>support.activision.com</strong> for official help.</li>
+          </ul>
+        </div>
+
+        <div class="security-card green">
+          <div class="sec-card-icon">🔐</div>
+          <h3>Enable Two-Factor Authentication (2FA)</h3>
+          <ul class="sec-list">
+            <li>Go to <strong>Activision Account Settings → Security</strong> and enable 2FA.</li>
+            <li>Use an authenticator app (Google Authenticator / Authy) instead of SMS when possible.</li>
+            <li>Store your backup codes in a safe, offline location.</li>
+            <li>Enable 2FA on your linked Google, Facebook, or Apple account too.</li>
+          </ul>
+          <a href="https://s.activision.com/activision/profile" target="_blank" rel="noopener noreferrer" class="btn-inline">Enable 2FA ↗</a>
+        </div>
+
+        <div class="security-card yellow">
+          <div class="sec-card-icon">🛡</div>
+          <h3>Protect Your Gaming Account</h3>
+          <ul class="sec-list">
+            <li>Use a unique, strong password (12+ characters, mixed symbols).</li>
+            <li>Use a password manager like Bitwarden or 1Password.</li>
+            <li>Regularly check <a href="https://haveibeenpwned.com" target="_blank" rel="noopener" class="inline-link">haveibeenpwned.com</a> to see if your email was in a breach.</li>
+            <li>Keep your device OS and COD Mobile app updated.</li>
+            <li>Log out of shared or public devices after playing.</li>
+          </ul>
+        </div>
+
+        <div class="security-card blue">
+          <div class="sec-card-icon">📋</div>
+          <h3>What Activision Support Can Do</h3>
+          <ul class="sec-list">
+            <li>Verify account ownership via email and purchase history.</li>
+            <li>Help you recover a compromised account.</li>
+            <li>Restore progress in verified cases of unauthorized access.</li>
+            <li>Reset account credentials after identity verification.</li>
+          </ul>
+          <a href="https://support.activision.com" target="_blank" rel="noopener noreferrer" class="btn-inline">Submit a Ticket ↗</a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-logo">⚔ COD<span class="accent">RECOVER</span></div>
+    <p class="footer-text">This tool is not affiliated with Activision, TiMi Studio, or Call of Duty. It provides unofficial guidance only.</p>
+    <div class="footer-links">
+      <a href="https://support.activision.com" target="_blank" rel="noopener">Activision Support</a>
+      <a href="https://www.callofduty.com" target="_blank" rel="noopener">Call of Duty Official</a>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
